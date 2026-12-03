@@ -45,6 +45,25 @@
             </div>
           </div>
           <div id="player-fields" class="player-fields"></div>
+          <div class="word-settings">
+            <label for="word-source">Word source</label>
+            <select id="word-source">
+              <option value="built-in">Built-in Jain pairs</option>
+              <option value="custom">Custom pairs only</option>
+              <option value="mixed">Built-in and custom pairs</option>
+            </select>
+            <details id="custom-editor">
+              <summary>Manage custom pairs</summary>
+              <p>Add two distinct words that could share a clue. Custom pairs are saved in this browser.</p>
+              <div class="custom-fields">
+                <div><label for="custom-first">First word</label><input id="custom-first" type="text" maxlength="60" autocomplete="off"></div>
+                <div><label for="custom-second">Second word</label><input id="custom-second" type="text" maxlength="60" autocomplete="off"></div>
+              </div>
+              <button class="secondary" type="button" id="add-custom">Add pair</button>
+              <p id="custom-status" class="custom-status" role="status"></p>
+              <ul id="custom-pairs" class="custom-pairs" aria-label="Saved custom pairs"></ul>
+            </details>
+          </div>
           <p id="form-error" class="form-error" role="alert" hidden></p>
           <button class="primary wide" type="submit">Deal secret words <span aria-hidden="true">✦</span></button>
         </form>
@@ -68,13 +87,17 @@
       <h1 id="dictionary-title" tabindex="-1">Jain <em>dictionary.</em></h1>
       <p>Browse the Jain ideas, practices and people that can appear in a round.</p>
     </header>
+    <details class="built-in-pairs">
+      <summary>See all built-in word pairs</summary>
+      <ul id="built-in-pairs" class="pair-list"></ul>
+    </details>
     <div class="dictionary-tools">
       <label for="word-search">Search the dictionary</label>
       <input id="word-search" type="search" placeholder="Try Ahimsa or forgiveness">
       <p id="word-count" aria-live="polite"></p>
     </div>
     <div id="word-list" class="word-list"></div>
-    <p class="dictionary-source">References from the <a href="https://jcgb.org/wp-content/uploads/2025/09/jes203_first_step_of_jainism_000125_data.pdf#page=141" target="_blank" rel="noopener noreferrer">JAINA Education Committee</a> and the <a href="https://www.msjs.org.au/resources/glossary/" target="_blank" rel="noopener noreferrer">Melbourne Shwetambar Jain Sangh</a>.</p>
+    <p class="dictionary-source">References from the <a href="https://jcgb.org/wp-content/uploads/2025/09/jes203_first_step_of_jainism_000125_data.pdf#page=141" target="_blank" rel="noopener noreferrer">JAINA Education Committee</a>, <a href="https://www.jaina.org/page/paryushanparv1?terms=paryushan" target="_blank" rel="noopener noreferrer">JAINA’s festival resources</a>, and the <a href="https://www.msjs.org.au/resources/glossary/" target="_blank" rel="noopener noreferrer">Melbourne Shwetambar Jain Sangh</a>.</p>
   </main>
 
   <footer class="shell footer"><span aria-hidden="true">✦</span> A pass-the-phone party game</footer>

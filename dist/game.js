@@ -3,29 +3,33 @@
 // Pair related terms so the different word can plausibly fit the same clues.
 const wordPairs = [
   [["Ahimsa", "Avoiding harm to living beings through thought, speech and action."],
-   ["Satya", "The Jain vow of truthfulness."]],
-  [["Asteya", "The vow to take only what has been freely given."],
-   ["Aparigraha", "The practice of limiting possessions and loosening attachment to them."]],
+   ["Jiv Daya", "Active compassion for living beings, such as caring for injured animals."]],
   [["Anekantavada", "The Jain teaching that reality has many aspects and can be understood from multiple viewpoints."],
-   ["Syadvada", "A Jain method of expressing a claim with a qualification such as ‘from a certain standpoint’."]],
-  [["Paryushan", "An eight-day festival in the Shvetambara Jain tradition centered on reflection, restraint and spiritual practice."],
-   ["Samvatsari", "The final day of Shvetambara Paryushan, when Jains ask for forgiveness."]],
-  [["Samayik", "A period set aside to cultivate equanimity, often through meditation or reflection."],
-   ["Pratikraman", "A ritual of looking back on one’s conduct, acknowledging lapses and renewing one’s resolve."]],
-  [["Upvas", "A Jain fast in which a person abstains from food for a prescribed period."],
-   ["Ayambil", "A Jain austerity that involves eating one plain meal with restrictions on ingredients."]],
+   ["Syadvada", "A Jain method of qualifying a claim as true from a particular standpoint."]],
+  [["Paryushan", "An eight-day Shvetambara Jain festival centered on reflection, restraint and spiritual practice."],
+   ["Das Lakshan", "A ten-day Digambara Jain festival devoted to ten virtues, including forgiveness and self-restraint."]],
+  [["Samayik", "A period of equanimity, often spent in meditation or quiet reflection."],
+   ["Pratikraman", "A ritual of reflecting on conduct, acknowledging lapses and renewing one’s resolve."]],
+  [["Samvatsari", "The final day of Shvetambara Paryushan, when Jains ask for forgiveness."],
+   ["Kshamavani", "A Digambara Jain observance associated with Das Lakshan, when Jains ask for forgiveness."]],
+  [["Ekasana", "An austerity in which a person eats one meal in a single sitting."],
+   ["Ayambil", "An austerity with one plain meal in a single sitting and restrictions on ingredients."]],
   [["Arihant", "An enlightened being who has overcome inner passions and attained complete knowledge."],
    ["Siddha", "A soul fully liberated from karma and the cycle of rebirth."]],
   [["Mahavira", "The 24th Tirthankara of the current Jain time cycle."],
    ["Parshvanatha", "The 23rd Tirthankara of the current Jain time cycle."]],
+  [["Adinatha", "The first Tirthankara of the current Jain time cycle, also known as Rishabhanatha."],
+   ["Neminatha", "The 22nd Tirthankara of the current Jain time cycle, also known as Arishtanemi."]],
   [["Acharya", "A Jain ascetic who leads and guides a monastic community."],
    ["Upadhyaya", "A Jain ascetic who teaches the scriptures."]],
-  [["Jiva", "The conscious soul or living principle in Jain philosophy."],
-   ["Ajiva", "The Jain category for nonliving substances, including matter and space."]],
+  [["Sadhu", "A Jain monk who has renounced household life."],
+   ["Sadhvi", "A Jain nun who has renounced household life."]],
+  [["Shravak", "A Jain layman who follows Jain teachings while living as a householder."],
+   ["Shravika", "A Jain laywoman who follows Jain teachings while living as a householder."]],
   [["Samvara", "The stopping of new karmic matter from flowing into the soul."],
    ["Nirjara", "The shedding of karma already bound to the soul."]],
-  [["Keval Jnana", "Complete, unobstructed knowledge, attained by an enlightened being."],
-   ["Moksha", "The soul’s complete release from karma and from rebirth."]]
+  [["Asrava", "The inflow of karmic matter toward the soul."],
+   ["Bandha", "The binding of karmic matter to the soul."]]
 ];
 
 const byId = (id) => document.getElementById(id);
@@ -42,7 +46,97 @@ const maxPlayers = 24;
 const names = ["", "", "", ""];
 let playerCount = names.length;
 let round = null;
-let previousPair = -1;
+let previousPair = null;
+const wordSource = byId("word-source");
+const customInputs = ["custom-first", "custom-second"].map(byId);
+const customStatus = byId("custom-status");
+const storageKey = "dharmic-imposter-custom-pairs";
+const customPairs = readCustomPairs();
+
+function cleanWord(word) {
+  return word.normalize("NFC").trim().replace(/\s+/gu, " ");
+}
+
+function pairKey(pair) {
+  return JSON.stringify(pair.map(([word]) => word.toLowerCase()).sort());
+}
+
+function readCustomPairs() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey) ?? "[]");
+    if (!Array.isArray(saved)) return [];
+    return saved.filter(pair => Array.isArray(pair) && pair.length === 2
+      && pair.every(word => typeof word === "string" && cleanWord(word)))
+      .map(pair => pair.map(word => [cleanWord(word)]));
+  } catch {
+    return [];
+  }
+}
+
+function saveCustomPairs(message) {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(customPairs.map(pair => pair.map(([word]) => word))));
+  } catch {
+    message += " Browser storage is unavailable. This change lasts until the page closes or reloads.";
+  }
+  customStatus.textContent = message;
+  updateCustomControls();
+}
+
+function updateCustomControls() {
+  const hasPairs = customPairs.length > 0;
+  for (const option of wordSource.options) {
+    option.disabled = option.value !== "built-in" && !hasPairs;
+  }
+  if (!hasPairs) wordSource.value = "built-in";
+
+  byId("custom-pairs").replaceChildren(...customPairs.map((pair, index) => {
+    const label = pair.map(([word]) => word).join(" / ");
+    const row = node("li");
+    const remove = action("Remove", () => {
+      customPairs.splice(index, 1);
+      saveCustomPairs("Pair removed.");
+      const remaining = byId("custom-pairs").querySelectorAll("button");
+      (remaining[index] ?? remaining[index - 1] ?? customInputs[0]).focus();
+    }, "secondary");
+    remove.setAttribute("aria-label", `Remove ${label}`);
+    row.append(node("span", label), remove);
+    return row;
+  }));
+}
+
+function addCustomPair() {
+  const words = customInputs.map(input => cleanWord(input.value));
+  const missing = words.indexOf("");
+  if (missing !== -1) {
+    customStatus.textContent = "Enter both words to add a pair.";
+    customInputs[missing].focus();
+    return;
+  }
+  if (words[0].toLowerCase() === words[1].toLowerCase()) {
+    customStatus.textContent = "Enter two different words that could share a clue.";
+    customInputs[1].focus();
+    return;
+  }
+  const pair = words.map(word => [word]);
+  const key = pairKey(pair);
+  if ([...wordPairs, ...customPairs].some(existing => pairKey(existing) === key)) {
+    customStatus.textContent = "That pair is already in the word bank.";
+    customInputs[0].focus();
+    return;
+  }
+  customPairs.push(pair);
+  if (customPairs.length === 1 && wordSource.value === "built-in") wordSource.value = "custom";
+  for (const input of customInputs) input.value = "";
+  saveCustomPairs("Pair added.");
+  customInputs[0].focus();
+}
+
+function activePairs() {
+  if (wordSource.value === "custom") return customPairs;
+  if (wordSource.value === "mixed") return [...wordPairs, ...customPairs];
+  return wordPairs;
+}
 
 function updateFields() {
   const fields = Array.from({ length: playerCount }, (_, index) => {
@@ -85,9 +179,10 @@ function randomIndex(length) {
 }
 
 function deal(players) {
-  const choices = wordPairs.filter((_, index) => index !== previousPair);
+  const pool = activePairs();
+  const choices = pool.length > 1 ? pool.filter(pair => pair !== previousPair) : pool;
   const pair = choices[randomIndex(choices.length)];
-  previousPair = wordPairs.indexOf(pair);
+  previousPair = pair;
   const order = randomIndex(2);
   round = {
     players,
@@ -183,6 +278,10 @@ function renderRound({ focus = true } = {}) {
 const terms = wordPairs.flat().sort(([first], [second]) => first.localeCompare(second));
 const search = byId("word-search");
 
+byId("built-in-pairs").replaceChildren(...wordPairs.map(pair =>
+  node("li", pair.map(([word]) => word).join(" / "))
+));
+
 function renderDictionary() {
   const query = search.value.trim().toLocaleLowerCase();
   const results = terms.filter(([word, meaning]) => `${word} ${meaning}`.toLocaleLowerCase().includes(query));
@@ -235,8 +334,23 @@ form.addEventListener("submit", (event) => {
     input.focus();
     return;
   }
+  if (customInputs.some(input => cleanWord(input.value))) {
+    byId("custom-editor").open = true;
+    customStatus.textContent = "Add or clear the words you entered before dealing.";
+    customInputs[0].focus();
+    return;
+  }
   deal(players);
 });
+byId("add-custom").addEventListener("click", addCustomPair);
+for (const input of customInputs) {
+  input.addEventListener("keydown", event => {
+    if (event.key === "Enter" && !event.isComposing) {
+      event.preventDefault();
+      addCustomPair();
+    }
+  });
+}
 
 gameTab.addEventListener("click", () => showDictionary(false));
 dictionaryTab.addEventListener("click", () => showDictionary(true));
@@ -247,4 +361,5 @@ document.addEventListener("visibilitychange", () => {
 window.addEventListener("pagehide", concealWord);
 
 updateFields();
+updateCustomControls();
 renderDictionary();
