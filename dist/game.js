@@ -2,34 +2,47 @@
 
 // Pair related terms so the different word can plausibly fit the same clues.
 const wordPairs = [
-  [["Ahimsa", "Avoiding harm to living beings through thought, speech and action."],
-   ["Jiv Daya", "Active compassion for living beings, such as caring for injured animals."]],
-  [["Anekantavada", "The Jain teaching that reality has many aspects and can be understood from multiple viewpoints."],
-   ["Syadvada", "A Jain method of qualifying a claim as true from a particular standpoint."]],
-  [["Paryushan", "An eight-day Shvetambara Jain festival centered on reflection, restraint and spiritual practice."],
-   ["Das Lakshan", "A ten-day Digambara Jain festival devoted to ten virtues, including forgiveness and self-restraint."]],
-  [["Samayik", "A period of equanimity, often spent in meditation or quiet reflection."],
-   ["Pratikraman", "A ritual of reflecting on conduct, acknowledging lapses and renewing one’s resolve."]],
-  [["Samvatsari", "The final day of Shvetambara Paryushan, when Jains ask for forgiveness."],
-   ["Kshamavani", "A Digambara Jain observance associated with Das Lakshan, when Jains ask for forgiveness."]],
-  [["Ekasana", "An austerity in which a person eats one meal in a single sitting."],
-   ["Ayambil", "An austerity with one plain meal in a single sitting and restrictions on ingredients."]],
-  [["Arihant", "An enlightened being who has overcome inner passions and attained complete knowledge."],
-   ["Siddha", "A soul fully liberated from karma and the cycle of rebirth."]],
-  [["Mahavira", "The 24th Tirthankara of the current Jain time cycle."],
-   ["Parshvanatha", "The 23rd Tirthankara of the current Jain time cycle."]],
-  [["Adinatha", "The first Tirthankara of the current Jain time cycle, also known as Rishabhanatha."],
-   ["Neminatha", "The 22nd Tirthankara of the current Jain time cycle, also known as Arishtanemi."]],
-  [["Acharya", "A Jain ascetic who leads and guides a monastic community."],
+  // Jain Alphabet Book, pp. 12, 19, 25, 29, 51, 55, 65, 67 and 71.
+  [["Arihant", "An enlightened being who has attained complete knowledge while still embodied."],
+   ["Siddha", "A perfected soul released from all karma and rebirth."]],
+  [["Acharya", "A senior ascetic who leads a Jain religious community."],
    ["Upadhyaya", "A Jain ascetic who teaches the scriptures."]],
   [["Sadhu", "A Jain monk who has renounced household life."],
    ["Sadhvi", "A Jain nun who has renounced household life."]],
-  [["Shravak", "A Jain layman who follows Jain teachings while living as a householder."],
-   ["Shravika", "A Jain laywoman who follows Jain teachings while living as a householder."]],
-  [["Samvara", "The stopping of new karmic matter from flowing into the soul."],
-   ["Nirjara", "The shedding of karma already bound to the soul."]],
-  [["Asrava", "The inflow of karmic matter toward the soul."],
-   ["Bandha", "The binding of karmic matter to the soul."]]
+  [["Samayik", "A period devoted to cultivating equanimity through study or meditation."],
+   ["Pratikraman", "A ritual of reviewing one's conduct, recognizing lapses and seeking forgiveness."]],
+  [["Mandir", "A temple where Jains gather for worship."],
+   ["Upashray", "A place where Jain ascetics stay and laypeople gather for study, sermons or rituals."]],
+  [["Navkar Mantra", "A Jain prayer that salutes five groups of spiritually exemplary beings."],
+   ["Om", "A sacred syllable that the Jain Alphabet Book associates with the five groups honoured in the Navkar Mantra."]],
+  [["Vandan", "A respectful bow offered in reverence, for example to a Jain ascetic."],
+   ["Puja", "Devotional worship, often involving offerings before an image of a Tirthankara."]],
+
+  // JEEV, Substances, Attributes and Modifications.
+  [["Guna", "An inherent quality of a substance, such as the soul's capacity for knowledge."],
+   ["Paryay", "A particular state or form that a substance takes as it changes."]],
+  [["Dharmastikaya", "The nonliving medium that makes motion possible for souls and matter."],
+   ["Adharmastikaya", "The nonliving medium that makes rest possible for souls and matter."]],
+  [["Akash", "Space, the substance that provides room for other substances."],
+   ["Kaal", "Time, the substance associated with change and succession."]],
+
+  // Vitragvani, Kundkund's works and the introduction to Pravachansaar.
+  [["Samaysaar", "A work by Acharya Kundkund on the nature of the soul and right belief."],
+   ["Pravachansaar", "A work by Acharya Kundkund that examines knowledge, reality and conduct."]],
+  [["Niyamsaar", "A work by Acharya Kundkund focusing on right conduct and spiritual discipline."],
+   ["Panchastikay", "A work by Acharya Kundkund explaining the five kinds of substance that extend through space."]],
+
+  // AtmaDharma, Dravya Sangraha, verses 28–53.
+  [["Asrava", "The flow of karmic matter toward the soul."],
+   ["Bandha", "The process by which karmic matter binds to the soul."]],
+  [["Samvara", "Preventing fresh karmic matter from flowing toward the soul."],
+   ["Nirjara", "Shedding karmic matter that has already bound to the soul."]],
+  [["Punya", "Merit associated with wholesome states and favourable karmic results."],
+   ["Pap", "Demerit associated with unwholesome states and unfavourable karmic results."]],
+  [["Samyak Darshan", "Right belief, a clear conviction in the fundamental truths taught in Jainism."],
+   ["Samyak Jnana", "Right knowledge, an accurate understanding of the soul and other realities."]],
+  [["Samiti", "Carefulness in activities such as walking or speaking."],
+   ["Gupti", "Restraint of the activity of the body, speech or mind."]]
 ];
 
 const byId = (id) => document.getElementById(id);
